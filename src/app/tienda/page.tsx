@@ -3,8 +3,9 @@ import { ArrowRight, Box, CircuitBoard, Cpu, Fan, HardDrive, MemoryStick, Messag
 import TarjetaProducto from '@/components/TarjetaProducto';
 import { waUrl } from '@/lib/contacto';
 import { CATS, OPCIONES, type Cat } from '@/lib/piezas';
+import { meta } from '@/lib/seo';
 
-export const metadata = { title: 'Tienda de componentes — Quamtu' };
+export const metadata = meta('Tienda de componentes para PC — Quamtu', 'Gabinetes, procesadores, placas, memoria RAM, tarjetas de video, SSD, coolers y fuentes para armar tu equipo. Cotiza por WhatsApp.', '/tienda');
 
 const ICONOS: Record<Cat, typeof Cpu> = { gabinete: Box, cpu: Cpu, placa: CircuitBoard, ram: MemoryStick, gpu: Zap, ssd: HardDrive, cooler: Fan, fuente: PlugZap };
 const ORDENES = [
@@ -25,7 +26,7 @@ export default async function Tienda({ searchParams }: { searchParams: Promise<{
   const href = (c?: string) => (c ? `/tienda?cat=${c}${q ? `&q=${encodeURIComponent(q)}` : ''}${orden !== 'relevancia' ? `&orden=${orden}` : ''}` : '/tienda');
 
   return (
-    <main>
+    <main id="contenido">
       {/* Banner */}
       <section className="zona-oscura relative isolate overflow-hidden pb-14 pt-28">
         <div className="absolute inset-0 -z-20 bg-cover bg-center opacity-50" style={{ backgroundImage: 'url(/brand/fondo-red.jpg)' }} />
@@ -83,7 +84,7 @@ export default async function Tienda({ searchParams }: { searchParams: Promise<{
         <form className="flex flex-wrap items-center gap-3">
           <div className="relative min-w-60 flex-1 sm:max-w-md">
             <Search size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input name="q" defaultValue={q} placeholder="Buscar componente…" className="glass w-full rounded-full py-2.5 pl-11 pr-5 text-base outline-none focus:border-cyan" />
+            <input name="q" defaultValue={q} aria-label="Buscar componente" placeholder="Buscar componente…" className="glass w-full rounded-full py-2.5 pl-11 pr-5 text-base outline-none focus:border-cyan" />
           </div>
           {cat && <input type="hidden" name="cat" value={cat} />}
           <label className="flex items-center gap-2 text-sm text-slate-400">
@@ -92,7 +93,7 @@ export default async function Tienda({ searchParams }: { searchParams: Promise<{
               {ORDENES.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
             </select>
           </label>
-          <button className="btn-neon rounded-full px-6 py-2.5 font-display text-xs">APLICAR</button>
+          <button className="btn-neon min-h-11 rounded-full px-6 py-2.5 font-display text-xs">APLICAR</button>
         </form>
 
         <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-slate-400">
